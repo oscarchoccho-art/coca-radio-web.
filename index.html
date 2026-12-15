@@ -1,1 +1,206 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#041027"><title>Coca Radio | Coca Broadcast Studio</title><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% 0%,#0b4183 0%,#041027 55%,#010713 100%);font:16px system-ui,Arial;color:#e9f5ff;min-height:100vh}header,main,footer{max-width:1020px;margin:auto;padding:22px}header{display:flex;align-items:center;justify-content:space-between;gap:15px}header strong{font-size:22px}nav a{color:#9edbff;text-decoration:none;margin-left:15px}.hero{text-align:center;padding:35px 15px 18px}.hero h1{font-size:clamp(30px,6vw,56px);margin:8px 0}.hero p{color:#a9c7e2}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin:25px 0}.card{background:linear-gradient(145deg,#0a2b55,#07182f);border:1px solid #2879c4;border-radius:22px;padding:25px;box-shadow:0 10px 35px #0005}.tag{color:#54e0ff;font-weight:800;letter-spacing:.1em;font-size:12px}.card h2{font-size:27px;margin:13px 0}.card p{color:#b6cde1;line-height:1.6}.logo{width:100px;height:100px;object-fit:contain;display:block;margin:5px auto 20px;border-radius:16px}.btn{display:inline-block;border:0;border-radius:14px;background:#15a8fa;color:#00172a;padding:13px 19px;text-decoration:none;font-weight:800;cursor:pointer;font-size:16px}.btn.secondary{background:transparent;color:#92dfff;border:1px solid #40aaf4}.player{padding:18px;background:#021126;border-radius:15px;text-align:center}.player audio{width:100%;margin:12px 0}.status{color:#7cc9f6;font-size:13px}footer{color:#90aac3;text-align:center;font-size:13px}.warning{font-size:13px!important;color:#ffdba3!important}a:focus-visible,button:focus-visible{outline:3px solid white}@media(max-width:600px){header{display:block;text-align:center}nav{margin-top:15px}nav a{margin:0 10px}}</style></head><body><header><strong>📻 COCA RADIO</strong><nav><a href="#radio">Radio en vivo</a><a href="#studio">Broadcast Studio</a></nav></header><main><section class="hero"><div class="tag">RADIO DIGITAL Y PRODUCCIÓN</div><h1>Escucha. Mezcla. Crea.</h1><p>¡Escucha sin fronteras, explora nuevos sonidos!</p></section><section class="cards"><article class="card" id="radio"><span class="tag">● EN VIVO</span><h2>Coca Radio</h2><img class="logo" src="https://mrlstudio.stream/storage/logos/ece79c99fb6b11182e965f07.png" alt="Logo Coca Radio"><div class="player"><strong>Escucha nuestra señal</strong><audio controls preload="none" src="https://stream.zeno.fm/2qqcxk200ehvv">Tu navegador no admite audio HTML5.</audio><div id="metadata" class="status" aria-live="polite">Transmisión en vivo</div></div><p>Música y entretenimiento por Internet, desde donde estés.</p><a class="btn secondary" href="https://mrlstudio.stream/radio/coca-radio" target="_blank" rel="noopener">Abrir página de radio ↗</a></article><article class="card" id="studio"><span class="tag">VERSIÓN 1.0.3 R8e</span><h2>Coca Broadcast Studio</h2><p>Cabina digital de escritorio con consola, decks, faders y medidores LED laterales. Conservamos la versión original en Python.</p><a class="btn secondary" href="studio/index.html">🎛 Abrir consola web</a> <a class="btn" href="studio/Coca_Broadcast_Studio_1_0_3_R8e.zip" download>⬇ Descargar Studio (ZIP)</a><p class="warning">Para Windows con Python 3.13 y dependencias. Esta versión no transmite a Internet y no funciona dentro del navegador. AUX todavía no captura ni mezcla audio.</p></article></section></main><footer>© Coca Radio · Coca Broadcast Studio · Proyecto en desarrollo</footer><script>const endpoint='https://coca-radio-metadata.oscarchoccho.workers.dev/';async function update(){try{const r=await fetch(endpoint+'?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw Error('metadata');const d=await r.json();let artist=d.artist||d.current?.artist||d.now_playing?.song?.artist||'';let title=d.title||d.current?.title||d.now_playing?.song?.title||'';document.getElementById('metadata').textContent=[artist,title].filter(Boolean).join(' — ')||'Transmisión en vivo'}catch{document.getElementById('metadata').textContent='Transmisión en vivo'}}update();setInterval(update,30000)</script></body></html>
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#071426">
+  <meta name="description" content="Escucha Coca Radio en vivo. Música y entretenimiento por Internet, desde donde estés.">
+  <title>Coca Radio — Escucha sin fronteras</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --night: #071426;
+      --panel: #0e2038;
+      --line: #294565;
+      --text: #f2f7ff;
+      --muted: #a9bad0;
+      --cyan: #48d9e8;
+      --blue: #2595f4;
+      --lime: #b4f36b;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      color: var(--text);
+      background: var(--night);
+      background-image: radial-gradient(ellipse at 72% 0%, #143e68 0, transparent 42%), linear-gradient(145deg, #071426, #050c17 72%);
+    }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible, audio:focus-visible { outline: 3px solid var(--lime); outline-offset: 4px; }
+    .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar { border-bottom: 1px solid #ffffff18; }
+    .nav { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--text); text-decoration: none; font-size: 19px; font-weight: 850; letter-spacing: .08em; }
+    .brand-mark { width: 38px; height: 38px; display: grid; place-items: center; border-radius: 12px; color: #04121e; background: linear-gradient(135deg, var(--lime), var(--cyan)); font-size: 20px; }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 650; }
+    .nav-links a:hover { color: white; }
+    .nav-listen { padding: 10px 16px; border: 1px solid #48d9e880; border-radius: 999px; color: var(--cyan) !important; }
+    .hero { padding: 82px 0 64px; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 56px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--lime); font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #ff5d70; box-shadow: 0 0 14px #ff5d70aa; }
+    h1 { max-width: 630px; margin: 20px 0 18px; font-size: clamp(44px, 7vw, 78px); line-height: .99; letter-spacing: -.055em; }
+    h1 span { color: var(--cyan); }
+    .intro { max-width: 530px; color: var(--muted); font-size: 18px; line-height: 1.65; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .button { min-height: 48px; display: inline-flex; justify-content: center; align-items: center; gap: 10px; padding: 0 19px; border: 1px solid transparent; border-radius: 12px; color: #05111d; background: linear-gradient(110deg, var(--lime), var(--cyan)); text-decoration: none; font-size: 14px; font-weight: 800; transition: transform .18s ease, filter .18s ease; }
+    .button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+    .button.secondary { color: var(--text); background: #ffffff08; border-color: #ffffff2b; }
+    .listen-card { position: relative; padding: 28px; overflow: hidden; border: 1px solid #4ed5e34a; border-radius: 24px; background: linear-gradient(150deg, #142b47, #0b192c 75%); box-shadow: 0 28px 80px #0005; }
+    .listen-card::before { content: ""; position: absolute; width: 230px; height: 230px; top: -130px; right: -100px; border-radius: 50%; background: #3dc7e315; filter: blur(3px); }
+    .card-top { position: relative; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .station-logo { width: 62px; height: 62px; display: grid; place-items: center; overflow: hidden; border: 1px solid #ffffff22; border-radius: 17px; background: #071426; }
+    .station-logo img { width: 100%; height: 100%; object-fit: cover; }
+    .on-air { display: inline-flex; align-items: center; gap: 8px; padding: 8px 11px; border-radius: 999px; color: #ffb7c0; background: #ff526216; font-size: 11px; font-weight: 800; letter-spacing: .11em; }
+    .listen-card h2 { margin: 24px 0 5px; font-size: 27px; letter-spacing: -.03em; }
+    .listen-card .subline { margin: 0; color: var(--muted); font-size: 14px; }
+    audio { width: 100%; margin: 24px 0 13px; accent-color: var(--cyan); }
+    .track-info { min-height: 22px; color: #c3d2e4; font-size: 13px; }
+    .card-foot { display: flex; justify-content: space-between; gap: 14px; margin-top: 22px; padding-top: 18px; border-top: 1px solid #ffffff18; color: var(--muted); font-size: 12px; }
+    .section { padding: 54px 0; }
+    .section-heading { margin-bottom: 24px; }
+    .section-heading h2 { margin: 10px 0 8px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -.04em; }
+    .section-heading p { max-width: 640px; margin: 0; color: var(--muted); line-height: 1.65; }
+    .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+    .info-card { min-height: 185px; padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: #0b1a2dba; }
+    .info-icon { width: 42px; height: 42px; display: grid; place-items: center; border-radius: 13px; color: var(--cyan); background: #36d2e514; font-size: 20px; }
+    .info-card h3 { margin: 18px 0 8px; font-size: 18px; }
+    .info-card p { margin: 0; color: var(--muted); line-height: 1.6; font-size: 14px; }
+    .studio-banner { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 27px 30px; border: 1px solid #ffffff22; border-radius: 20px; background: linear-gradient(110deg, #132943, #0b192c); }
+    .studio-banner h2 { margin: 0 0 7px; font-size: 21px; }
+    .studio-banner p { max-width: 610px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.55; }
+    footer { margin-top: 38px; border-top: 1px solid #ffffff18; color: var(--muted); }
+    .footer-inner { min-height: 86px; display: flex; justify-content: space-between; align-items: center; gap: 20px; font-size: 12px; }
+    .footer-inner a { color: var(--cyan); text-decoration: none; }
+    @media (max-width: 760px) {
+      .wrap { width: min(100% - 28px, 600px); }
+      .nav { min-height: 70px; }
+      .brand { font-size: 16px; }
+      .nav-links { gap: 14px; }
+      .nav-links a { font-size: 12px; }
+      .nav-links a:first-child { display: none; }
+      .hero { grid-template-columns: 1fr; gap: 36px; padding: 59px 0 36px; }
+      .intro { font-size: 16px; }
+      .listen-card { padding: 23px; }
+      .section { padding: 38px 0; }
+      .studio-banner { align-items: flex-start; flex-direction: column; padding: 23px; }
+    }
+    @media (max-width: 480px) {
+      .about-grid { grid-template-columns: 1fr; }
+      .hero-actions .button { width: 100%; }
+      .footer-inner { align-items: flex-start; flex-direction: column; justify-content: center; padding: 20px 0; gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav wrap" aria-label="Navegación principal">
+      <a class="brand" href="#inicio"><span class="brand-mark" aria-hidden="true">♫</span><span>COCA RADIO</span></a>
+      <div class="nav-links">
+        <a href="#emisora">La emisora</a>
+        <a href="#studio">Broadcast Studio</a>
+        <a class="nav-listen" href="#escuchar">Escuchar</a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="inicio" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div>
+        <div class="eyebrow"><span class="live-dot" aria-hidden="true"></span> Radio por Internet</div>
+        <h1 id="hero-title">Tu compañía,<br><span>donde estés.</span></h1>
+        <p class="intro">Música y entretenimiento para acompañarte en cualquier momento. Conéctate a Coca Radio y escucha sin fronteras.</p>
+        <div class="hero-actions">
+          <a class="button" href="#escuchar">▶ <span>Escuchar en vivo</span></a>
+          <a class="button secondary" href="#emisora">Conoce Coca Radio</a>
+        </div>
+      </div>
+
+      <section class="listen-card" id="escuchar" aria-labelledby="player-title">
+        <div class="card-top">
+          <div class="station-logo"><img src="https://mrlstudio.stream/storage/logos/ece79c99fb6b11182e965f07.png" alt="Logo de Coca Radio"></div>
+          <span class="on-air"><span class="live-dot" aria-hidden="true"></span> EN VIVO</span>
+        </div>
+        <h2 id="player-title">Coca Radio</h2>
+        <p class="subline">Una señal para escuchar y compartir</p>
+        <audio id="radio-player" controls preload="none" aria-label="Reproductor en vivo de Coca Radio">
+          <source src="https://stream.zeno.fm/2qqcxk200ehvv" type="audio/mpeg">
+          Tu navegador no admite audio HTML5. <a href="https://mrlstudio.stream/radio/coca-radio">Escucha desde la página de la emisora.</a>
+        </audio>
+        <div id="track-info" class="track-info" aria-live="polite">Música y entretenimiento por Internet</div>
+        <div class="card-foot"><span id="player-state">Listo para reproducir</span><span>Disponible en tu navegador</span></div>
+      </section>
+    </section>
+
+    <section id="emisora" class="section" aria-labelledby="about-title">
+      <div class="section-heading">
+        <div class="eyebrow">La emisora</div>
+        <h2 id="about-title">Escucha sin fronteras</h2>
+        <p>Coca Radio transmite por Internet para que puedas disfrutar su señal desde el teléfono, la computadora o donde tengas conexión.</p>
+      </div>
+      <div class="about-grid">
+        <article class="info-card">
+          <div class="info-icon" aria-hidden="true">♫</div>
+          <h3>Música y entretenimiento</h3>
+          <p>Una señal en línea para acompañar tus días, estés donde estés.</p>
+        </article>
+        <article class="info-card">
+          <div class="info-icon" aria-hidden="true">◎</div>
+          <h3>Escúchala a tu manera</h3>
+          <p>Reproduce la transmisión aquí o abre la página de Coca Radio para conocer más.</p>
+          <p style="margin-top:14px"><a href="https://mrlstudio.stream/radio/coca-radio" style="color:var(--cyan);font-weight:700;text-decoration:none" target="_blank" rel="noopener">Abrir página de la emisora ↗</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="studio" class="section" aria-labelledby="studio-title">
+      <div class="studio-banner">
+        <div>
+          <h2 id="studio-title">¿Te interesa la producción de radio?</h2>
+          <p>Explora Coca Broadcast Studio, la consola web experimental del proyecto. Permite reproducir audio local y mezclar dos decks en este dispositivo.</p>
+        </div>
+        <a class="button secondary" href="studio/index.html">Abrir Broadcast Studio ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-inner wrap"><span>© Coca Radio · ¡Escucha sin fronteras, explora nuevos sonidos!</span><a href="#inicio">Volver arriba ↑</a></div>
+  </footer>
+
+  <script>
+    (() => {
+      const player = document.getElementById('radio-player');
+      const playerState = document.getElementById('player-state');
+      const trackInfo = document.getElementById('track-info');
+      const metadataEndpoint = 'https://coca-radio-metadata.oscarchoccho.workers.dev/';
+
+      player.addEventListener('playing', () => { playerState.textContent = 'Reproduciendo en vivo'; });
+      player.addEventListener('waiting', () => { playerState.textContent = 'Conectando con la señal…'; });
+      player.addEventListener('pause', () => { playerState.textContent = 'Reproducción pausada'; });
+      player.addEventListener('error', () => { playerState.textContent = 'No se pudo conectar. Prueba abrir la página de la emisora.'; });
+
+      async function updateTrackInfo() {
+        try {
+          const response = await fetch(metadataEndpoint + '?t=' + Date.now(), { cache: 'no-store' });
+          if (!response.ok) return;
+          const data = await response.json();
+          const artist = data.artist || data.current?.artist || data.now_playing?.song?.artist || '';
+          const title = data.title || data.current?.title || data.now_playing?.song?.title || '';
+          if (artist || title) trackInfo.textContent = [artist, title].filter(Boolean).join(' — ');
+        } catch {
+          // La reproducción no depende del servicio opcional de metadatos.
+        }
+      }
+
+      updateTrackInfo();
+      window.setInterval(updateTrackInfo, 30000);
+    })();
+  </script>
+</body>
+</html>
+
